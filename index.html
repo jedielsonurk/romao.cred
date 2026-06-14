@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romão Cred | Empresa Simples de Crédito</title>
+    <style>
+        :root {
+            --bg-dark: #0d0d0d;
+            --panel-dark: #141414;
+            --border-color: #262626;
+            --text-silver: #e5e5e5;
+            --text-muted: #8c8c8c;
+            --platinum: #cfcfcf;
+            --platinum-accent: #ffffff;
+            --success: #22c55e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-silver);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--panel-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: var(--platinum-accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: var(--text-silver);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper span {
+            position: absolute;
+            left: 15px;
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: var(--text-silver);
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input[type="number"] {
+            padding-left: 45px;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--platinum);
+        }
+
+        .results {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+
+        .result-row:last-child {
+            margin-bottom: 0;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--platinum-accent);
+        }
+
+        .result-label {
+            color: var(--text-muted);
+        }
+
+        .btn-proposta {
+            display: block;
+            width: 100%;
+            background-color: var(--platinum-accent);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-proposta:hover {
+            background-color: var(--platinum);
+        }
+
+        .footer-info {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .footer-info a {
+            color: var(--text-silver);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>ROMÃO CRED</h1>
+        <p>Empresa Simples de Crédito</p>
+    </div>
+
+    <div class="form-group">
+        <label for="valor">Valor do Empréstimo</label>
+        <div class="input-wrapper">
+            <span>R$</span>
+            <input type="number" id="valor" value="1000" min="100" step="100" oninput="calcular()">
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="semanas">Quantidade de Semanas</label>
+        <select id="semanas" onchange="calcular()">
+            <option value="1">1 Semana</option>
+            <option value="2">2 Semanas</option>
+            <option value="3">3 Semanas</option>
+            <option value="4">4 Semanas</option>
+            <option value="5" selected>5 Semanas</option>
+        </select>
+    </div>
+
+    <div class="results">
+        <div class="result-row">
+            <span class="result-label">Taxa de Juros (3% p/sem)</span>
+            <span id="taxa-display">15%</span>
+        </div>
+        <div class="result-row">
+            <span class="result-label">Valor dos Juros</span>
+            <span id="juros-valor">R$ 150,00</span>
+        </div>
+        <div class="result-row">
+            <span class="result-label">Total a Pagar</span>
+            <span id="total-valor">R$ 1.150,00</span>
+        </div>
+    </div>
+
+    <a href="#" id="link-whatsapp" target="_blank" class="btn-proposta">Enviar Proposta no WhatsApp</a>
+
+    <div class="footer-info">
+        Contato: <a href="mailto:romaofinance.esc@gmail.com">romaofinance.esc@gmail.com</a><br>
+        Goiânia - GO
+    </div>
+</div>
+
+<script>
+    function calcular() {
+        const valorInput = document.getElementById('valor');
+        let valor = parseFloat(valorInput.value);
+        
+        if (isNaN(valor) || valor <= 0) {
+            valor = 0;
+        }
+
+        const semanas = parseInt(document.getElementById('semanas').value);
+        
+        // Cálculo de 3% vezes a quantidade de semanas
+        const taxaPercentual = 3 * semanas;
+        const valorJuros = valor * (taxaPercentual / 100);
+        const totalPagar = valor + valorJuros;
+
+        // Atualiza a tela
+        document.getElementById('taxa-display').innerText = taxaPercentual + '%';
+        document.getElementById('juros-valor').innerText = 'R$ ' + valorJuros.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        document.getElementById('total-valor').innerText = 'R$ ' + totalPagar.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        // Atualiza o link do WhatsApp dinamicamente
+        atualizarLinkWhatsApp(valor, semanas, totalPagar);
+    }
+
+    function atualizarLinkWhatsApp(valor, semanas, total) {
+        const numero = "5562998712582"; // Seu número configurado
+        const mensagem = `Olá Romão Cred! Gostaria de simular uma proposta:\n\n` +
+                         `• Valor do Empréstimo: R$ ${valor.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}\n` +
+                         `• Tempo: ${semanas} ${semanas === 1 ? 'semana' : 'semanas'}\n` +
+                         `• Total a ser pago: R$ ${total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}\n\n` +
+                         `Como faço para prosseguir?`;
+        
+        const textoCodificado = encodeURIComponent(mensagem);
+        document.getElementById('link-whatsapp').href = `https://wa.me/${numero}?text=${textoCodificado}`;
+    }
+
+    // Executa o cálculo inicial ao carregar a página
+    window.onload = function() {
+        calcular();
+    };
+</script>
+
+</body>
+</html>
